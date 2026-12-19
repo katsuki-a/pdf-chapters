@@ -1,0 +1,10 @@
+# Preset configuration for O'Reilly-style technical books (YAML format)
+# Usage: pdf-splitter --config configs/oreilly.yaml book.pdf
+---
+max_depth: 2
+same_page: deepest
+front_matter: skip
+back_matter: skip
+min_pages: 1
+start_index: 1
+preserve_metadata: true

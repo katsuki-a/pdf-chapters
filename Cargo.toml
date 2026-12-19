@@ -2,7 +2,7 @@
 name = "pdf-splitter"
 version = "1.0.0"
 edition = "2021"
-rust-version = "1.75"
+rust-version = "1.82"
 description = "Fast, formally verified CLI tool for splitting PDF files by outline (bookmarks)"
 license = "MIT"
 repository = "https://github.com/katsuki-a/pdf-splitter"
@@ -17,3 +17,6 @@ path = "src/lib.rs"
 [[bin]]
 name = "pdf-splitter"
 path = "src/main.rs"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
