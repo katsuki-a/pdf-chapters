@@ -1,4 +1,4 @@
 interface:
   display_name: "PDF Splitting"
-  short_description: "Inspect, preview, and split PDFs by outline with the Rust pdf-splitter CLI"
+  short_description: "Inspect, preview, and split PDFs by outline with the Rust pdf-chapters CLI"
   default_prompt: "Use $pdf-splitting to inspect the PDF outline, preview a dry-run plan, and split the PDF into chapters."

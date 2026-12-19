@@ -652,7 +652,7 @@ pub fn atomic_write_bytes(target: &Path, bytes: &[u8]) -> Result<(), AppError> {
     let seq = TMP_COUNTER.fetch_add(1, Ordering::Relaxed);
     let pid = std::process::id();
     let tmp_name = format!(
-        ".pdf_splitter_tmp_{pid}_{seq}_{}",
+        ".pdf_chapters_tmp_{pid}_{seq}_{}",
         target
             .file_name()
             .and_then(|n| n.to_str())

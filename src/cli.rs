@@ -13,7 +13,7 @@ use crate::splitter::{
     SamePagePolicy, SplitOptions,
 };
 
-/// Supported shells for `pdf-splitter completions <SHELL>`.
+/// Supported shells for `pdf-chapters completions <SHELL>`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Shell {
     Bash,
@@ -58,14 +58,14 @@ pub enum CliAction {
 #[must_use]
 pub fn help_text() -> String {
     concat!(
-        "pdf-splitter ",
+        "pdf-chapters ",
         env!("CARGO_PKG_VERSION"),
         "\nFast, formally verified CLI tool for splitting PDF files by outline (bookmarks).\n\n",
         "USAGE:\n",
-        "    pdf-splitter [OPTIONS] <INPUT_FILE>\n",
-        "    pdf-splitter split [OPTIONS] <INPUT_FILE>\n",
-        "    pdf-splitter inspect [OPTIONS] <INPUT_FILE>\n",
-        "    pdf-splitter completions <bash|zsh|fish|powershell>\n\n",
+        "    pdf-chapters [OPTIONS] <INPUT_FILE>\n",
+        "    pdf-chapters split [OPTIONS] <INPUT_FILE>\n",
+        "    pdf-chapters inspect [OPTIONS] <INPUT_FILE>\n",
+        "    pdf-chapters completions <bash|zsh|fish|powershell>\n\n",
         "SUBCOMMANDS:\n",
         "    split          Split a PDF file by outline bookmarks (default when omitted)\n",
         "    inspect        Inspect PDF metadata, page count, and hierarchical outline tree\n",
@@ -163,7 +163,7 @@ fn parse_completions_subcommand(tokens: &[String]) -> Result<CliAction, AppError
     }
     if tokens.len() != 1 {
         return Err(AppError::Usage(
-            "usage: pdf-splitter completions <bash|zsh|fish|powershell>".to_string(),
+            "usage: pdf-chapters completions <bash|zsh|fish|powershell>".to_string(),
         ));
     }
     let shell = Shell::parse(&tokens[0]).ok_or_else(|| {
@@ -231,7 +231,7 @@ fn parse_inspect_subcommand(tokens: &[String]) -> Result<CliAction, AppError> {
 
     let Some(input_file) = input_file else {
         return Err(AppError::Usage(
-            "inspect requires <INPUT_FILE> (usage: pdf-splitter inspect [OPTIONS] <INPUT_FILE>)"
+            "inspect requires <INPUT_FILE> (usage: pdf-chapters inspect [OPTIONS] <INPUT_FILE>)"
                 .to_string(),
         ));
     };
@@ -548,7 +548,7 @@ where
             ExitStatus::Ok
         }
         CliAction::Version => {
-            let _ = writeln!(stdout, "pdf-splitter {}", env!("CARGO_PKG_VERSION"));
+            let _ = writeln!(stdout, "pdf-chapters {}", env!("CARGO_PKG_VERSION"));
             ExitStatus::Ok
         }
         CliAction::Completions(shell) => {
@@ -662,7 +662,7 @@ fn execute_split<WOut: Write, WErr: Write>(
 pub fn render_completions(shell: Shell) -> &'static str {
     match shell {
         Shell::Bash => {
-            r#"_pdf_splitter() {
+            r#"_pdf_chapters() {
     local cur prev opts
     COMPREPLY=()
     cur="${COMP_WORDS[COMP_CWORD]}"
@@ -680,12 +680,12 @@ pub fn render_completions(shell: Shell) -> &'static str {
     fi
     COMPREPLY=( $(compgen -f -- "${cur}") )
 }
-complete -F _pdf_splitter pdf-splitter
+complete -F _pdf_chapters pdf-chapters
 "#
         }
         Shell::Zsh => {
-            r#"#compdef pdf-splitter
-_pdf_splitter() {
+            r#"#compdef pdf-chapters
+_pdf_chapters() {
     _arguments \
         '(-o --output)'{-o,--output}'[Output directory]:directory:_files -/' \
         '(-d --max-depth)'{-d,--max-depth}'[Maximum outline depth]:depth:' \
@@ -714,39 +714,39 @@ _pdf_splitter() {
         '(-V --version)'{-V,--version}'[Show version]' \
         '*:input PDF:_files -g "*.pdf"'
 }
-_pdf_splitter "$@"
+_pdf_chapters "$@"
 "#
         }
         Shell::Fish => {
-            r#"complete -c pdf-splitter -s o -l output -r -d "Output directory"
-complete -c pdf-splitter -s d -l max-depth -r -d "Maximum outline depth"
-complete -c pdf-splitter -l all-depths -d "Process all outline depths"
-complete -c pdf-splitter -l same-page -r -a "shallowest deepest" -d "Same-page conflict policy"
-complete -c pdf-splitter -l include-unindexed -d "Emit pages before first bookmark"
-complete -c pdf-splitter -l front-matter -r -a "keep skip" -d "Front-matter policy"
-complete -c pdf-splitter -l back-matter -r -a "keep skip" -d "Back-matter policy"
-complete -c pdf-splitter -l include -r -d "Include title regex"
-complete -c pdf-splitter -l exclude -r -d "Exclude title regex"
-complete -c pdf-splitter -s i -l ignore-case -d "Case-insensitive regex"
-complete -c pdf-splitter -l min-pages -r -d "Minimum pages per section"
-complete -c pdf-splitter -l start-index -r -d "Starting numeric prefix"
-complete -c pdf-splitter -l prefix-width -r -d "Zero-padded prefix width"
-complete -c pdf-splitter -l no-clobber -d "Do not overwrite existing files"
-complete -c pdf-splitter -l overwrite -d "Allow overwriting existing files"
-complete -c pdf-splitter -l preserve-metadata -d "Preserve PDF metadata"
-complete -c pdf-splitter -l no-metadata -d "Omit PDF metadata"
-complete -c pdf-splitter -l dry-run -d "Preview planned split"
-complete -c pdf-splitter -l format -r -a "text json" -d "Output format"
-complete -c pdf-splitter -s c -l config -r -d "Configuration file"
-complete -c pdf-splitter -s q -l quiet -d "Suppress non-error output"
-complete -c pdf-splitter -s v -l verbose -d "Verbose diagnostics"
-complete -c pdf-splitter -l log-file -r -d "Append logs to file"
-complete -c pdf-splitter -s h -l help -d "Show help"
-complete -c pdf-splitter -s V -l version -d "Show version"
+            r#"complete -c pdf-chapters -s o -l output -r -d "Output directory"
+complete -c pdf-chapters -s d -l max-depth -r -d "Maximum outline depth"
+complete -c pdf-chapters -l all-depths -d "Process all outline depths"
+complete -c pdf-chapters -l same-page -r -a "shallowest deepest" -d "Same-page conflict policy"
+complete -c pdf-chapters -l include-unindexed -d "Emit pages before first bookmark"
+complete -c pdf-chapters -l front-matter -r -a "keep skip" -d "Front-matter policy"
+complete -c pdf-chapters -l back-matter -r -a "keep skip" -d "Back-matter policy"
+complete -c pdf-chapters -l include -r -d "Include title regex"
+complete -c pdf-chapters -l exclude -r -d "Exclude title regex"
+complete -c pdf-chapters -s i -l ignore-case -d "Case-insensitive regex"
+complete -c pdf-chapters -l min-pages -r -d "Minimum pages per section"
+complete -c pdf-chapters -l start-index -r -d "Starting numeric prefix"
+complete -c pdf-chapters -l prefix-width -r -d "Zero-padded prefix width"
+complete -c pdf-chapters -l no-clobber -d "Do not overwrite existing files"
+complete -c pdf-chapters -l overwrite -d "Allow overwriting existing files"
+complete -c pdf-chapters -l preserve-metadata -d "Preserve PDF metadata"
+complete -c pdf-chapters -l no-metadata -d "Omit PDF metadata"
+complete -c pdf-chapters -l dry-run -d "Preview planned split"
+complete -c pdf-chapters -l format -r -a "text json" -d "Output format"
+complete -c pdf-chapters -s c -l config -r -d "Configuration file"
+complete -c pdf-chapters -s q -l quiet -d "Suppress non-error output"
+complete -c pdf-chapters -s v -l verbose -d "Verbose diagnostics"
+complete -c pdf-chapters -l log-file -r -d "Append logs to file"
+complete -c pdf-chapters -s h -l help -d "Show help"
+complete -c pdf-chapters -s V -l version -d "Show version"
 "#
         }
         Shell::PowerShell => {
-            r#"Register-ArgumentCompleter -Native -CommandName pdf-splitter -ScriptBlock {
+            r#"Register-ArgumentCompleter -Native -CommandName pdf-chapters -ScriptBlock {
     param($wordToComplete, $commandAst, $cursorPosition)
     $flags = @('split','inspect','completions','-o','--output','-d','--max-depth','--all-depths','--same-page','--include-unindexed','--front-matter','--back-matter','--include','--exclude','-i','--ignore-case','--min-pages','--start-index','--prefix-width','--no-clobber','--overwrite','--preserve-metadata','--no-metadata','--dry-run','--format','-c','--config','-q','--quiet','-v','--verbose','--log-file','-h','--help','-V','--version')
     $flags | Where-Object { $_ -like "$wordToComplete*" } | ForEach-Object {

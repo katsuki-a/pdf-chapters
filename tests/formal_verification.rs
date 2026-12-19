@@ -11,16 +11,16 @@
 use std::collections::BTreeMap;
 use std::path::Path;
 
-use pdf_splitter::matter::MatterPolicy;
-use pdf_splitter::pdf::builder::{OutlineSpec, PdfBuilder};
-use pdf_splitter::pdf::document::{OutlineItem, PdfDocument};
-use pdf_splitter::pdf::inflate::flate_decompress;
-use pdf_splitter::pdf::object::PdfObj;
-use pdf_splitter::pdf::writer::{extract_page_range_bytes, serialize_pdf_document, WriteOptions};
-use pdf_splitter::regex_lite::Regex;
-use pdf_splitter::sanitize::sanitize_filename;
-use pdf_splitter::splitter::{plan_document_sections, SamePagePolicy, SplitOptions};
-use pdf_splitter::verify::{verify_plan_invariants, verify_sanitized_stem};
+use pdf_chapters::matter::MatterPolicy;
+use pdf_chapters::pdf::builder::{OutlineSpec, PdfBuilder};
+use pdf_chapters::pdf::document::{OutlineItem, PdfDocument};
+use pdf_chapters::pdf::inflate::flate_decompress;
+use pdf_chapters::pdf::object::PdfObj;
+use pdf_chapters::pdf::writer::{extract_page_range_bytes, serialize_pdf_document, WriteOptions};
+use pdf_chapters::regex_lite::Regex;
+use pdf_chapters::sanitize::sanitize_filename;
+use pdf_chapters::splitter::{plan_document_sections, SamePagePolicy, SplitOptions};
+use pdf_chapters::verify::{verify_plan_invariants, verify_sanitized_stem};
 
 /// Deterministic SplitMix64 PRNG for reproducible property-based fuzzing.
 struct SplitMix64 {

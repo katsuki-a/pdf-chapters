@@ -1,7 +1,7 @@
 # AGENTS.md - Project Directive
 
 ## 1. Project Mission
-**Goal:** Provide a fast, formally verified, standalone **Rust CLI Tool (`pdf-splitter`)** for splitting PDF files along their outline (bookmarks).
+**Goal:** Provide a fast, formally verified, standalone **Rust CLI Tool (`pdf-chapters`)** for splitting PDF files along their outline (bookmarks).
 **Target:** Optimized for **O'Reilly-style technical books** (`Front Matter -> Part -> Chapter -> Section -> Back Matter`), while working reliably on any standards-compliant unencrypted PDF with bookmarks.
 
 ## 2. Core Functionality

@@ -1,14 +1,14 @@
-# `pdf-splitter` Options, JSON Schemas & Config Reference
+# `pdf-chapters` Options, JSON Schemas & Config Reference
 
 Load this reference on demand when constructing advanced filter invocations, parsing `--format json` output, authoring `.toml`/`.yaml`/`.json` config files, or diagnosing non-zero exit codes.
 
 ## 1. Subcommands & Flag Summary
 
 ```text
-pdf-splitter [OPTIONS] <INPUT_FILE>
-pdf-splitter split [OPTIONS] <INPUT_FILE>
-pdf-splitter inspect [-d <N>] [--format text|json] <INPUT_FILE>
-pdf-splitter completions <bash|zsh|fish|powershell>
+pdf-chapters [OPTIONS] <INPUT_FILE>
+pdf-chapters split [OPTIONS] <INPUT_FILE>
+pdf-chapters inspect [-d <N>] [--format text|json] <INPUT_FILE>
+pdf-chapters completions <bash|zsh|fish|powershell>
 ```
 
 | Flag | Config Key | Default | Notes |
@@ -93,4 +93,4 @@ All `start_page` and `end_page` values in JSON output are **1-based inclusive** 
 | `2` | `Usage` | Invalid CLI flag, regex syntax error, or unknown config key. Inspect `stderr` and fix invocation. |
 | `3` | `InputPdf` | Missing file, corrupt PDF, or `/Encrypt` present. Verify path or decrypt with `qpdf --decrypt`. |
 | `4` | `OutputIo` | Output path unwritable or `--no-clobber` detected an existing target PDF. Choose a clean `-o` directory or pass `--overwrite`. |
-| `5` | `NoSections` | PDF lacks `/Outlines` or all sections were skipped by filters. Run `pdf-splitter inspect --format json <file>` to inspect available bookmarks. |
+| `5` | `NoSections` | PDF lacks `/Outlines` or all sections were skipped by filters. Run `pdf-chapters inspect --format json <file>` to inspect available bookmarks. |

@@ -3,5 +3,5 @@
 version = 3
 
 [[package]]
-name = "pdf-splitter"
+name = "pdf-chapters"
 version = "1.0.0"

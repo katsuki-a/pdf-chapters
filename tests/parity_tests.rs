@@ -5,10 +5,10 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 
-use pdf_splitter::cli::run_cli;
-use pdf_splitter::error::ExitStatus;
-use pdf_splitter::pdf::builder::{OutlineSpec, PdfBuilder};
-use pdf_splitter::pdf::document::PdfDocument;
+use pdf_chapters::cli::run_cli;
+use pdf_chapters::error::ExitStatus;
+use pdf_chapters::pdf::builder::{OutlineSpec, PdfBuilder};
+use pdf_chapters::pdf::document::PdfDocument;
 
 static TEST_DIR_SEQ: AtomicU64 = AtomicU64::new(1);
 
@@ -20,7 +20,7 @@ impl TempDir {
     fn new(prefix: &str) -> Self {
         let id = TEST_DIR_SEQ.fetch_add(1, Ordering::Relaxed);
         let pid = std::process::id();
-        let path = std::env::temp_dir().join(format!("pdf_splitter_test_{prefix}_{pid}_{id}"));
+        let path = std::env::temp_dir().join(format!("pdf_chapters_test_{prefix}_{pid}_{id}"));
         let _ = fs::remove_dir_all(&path);
         fs::create_dir_all(&path).expect("create temp dir");
         Self { path }

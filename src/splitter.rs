@@ -626,7 +626,7 @@ impl PdfSplitter {
     }
 }
 
-/// Inspects a PDF's metadata, total page count, and outline hierarchy (`pdf-splitter inspect`).
+/// Inspects a PDF's metadata, total page count, and outline hierarchy (`pdf-chapters inspect`).
 pub fn inspect_document<W: Write>(
     input_path: &Path,
     max_depth: Option<usize>,
