@@ -1,62 +1,11 @@
-# Byte-compiled / optimized / DLL files
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
+# Rust build artifacts
+/target/
 
-# Distribution / packaging
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-share/python-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-MANIFEST
-
-# Virtual environments
-.venv/
-venv/
-env/
-ENV/
-
-# Test, coverage, and quality-tool caches
-.coverage
-.coverage.*
-.pytest_cache/
-.ruff_cache/
-.tox/
-.nox/
-htmlcov/
-coverage.xml
-*.cover
-*.py,cover
-.hypothesis/
-.mypy_cache/
-.pyre/
-.pytype/
-
-# Python environment files
+# Environment files
 .env
 .env.*
 !.env.example
 !.env.template
-
-# Jupyter Notebook
-.ipynb_checkpoints/
-
-# uv lockfile is ignored while dependencies are managed with requirements*.txt.
-uv.lock
 
 # macOS
 .DS_Store
@@ -67,9 +16,7 @@ uv.lock
 *.swp
 *.swo
 
-# Project-local PDF inputs and generated split output
+# Project-local PDF inputs, logs, and generated split output
 *.pdf
-
-# Rust build artifacts
-/target/
-
+*_split/
+*.log
