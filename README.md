@@ -1,4 +1,4 @@
-# PDF Splitter CLI (`pdf-splitter`)
+# PDF Chapters CLI (`pdf-chapters`)
 
 A fast, standalone, formally verified **Rust CLI** for splitting PDF files along their outline (bookmark) hierarchy.
 
@@ -16,7 +16,7 @@ Designed especially for **O'Reilly-style technical books** (`Front Matter -> Par
 - **Boundary-Preserving Filters**:
   - Skip O'Reilly front matter (`--front-matter skip`) and back matter (`--back-matter skip`) or filter with `--include <REGEX>` / `--exclude <REGEX>` (`-i` for case-insensitive) **without** corrupting neighboring chapter end pages.
 - **Automation-Ready UX**:
-  - Inspect outline trees before splitting (`pdf-splitter inspect`), preview plans safely (`--dry-run`), emit machine-readable JSON (`--format json`), protect existing files (`--no-clobber`), load book presets (`-c configs/oreilly.toml`), and rely on documented exit codes (`0`, `2`, `3`, `4`, `5`).
+  - Inspect outline trees before splitting (`pdf-chapters inspect`), preview plans safely (`--dry-run`), emit machine-readable JSON (`--format json`), protect existing files (`--no-clobber`), load book presets (`-c configs/oreilly.toml`), and rely on documented exit codes (`0`, `2`, `3`, `4`, `5`).
 - **Formally Verified Core**:
   - Backed by 243,000-state exhaustive bounded model checking, runtime postcondition contracts, property/fuzz tests, and Kani proof harnesses (see [`docs/verification.md`](docs/verification.md)).
 
@@ -27,10 +27,10 @@ Designed especially for **O'Reilly-style technical books** (`Front Matter -> Par
 ### Build from Source (Rust 1.82+)
 
 ```bash
-git clone https://github.com/katsuki-a/pdf-splitter.git
-cd pdf-splitter
+git clone https://github.com/katsuki-a/pdf-chapters.git
+cd pdf-chapters
 
-# Build optimized release binary at ./target/release/pdf-splitter
+# Build optimized release binary at ./target/release/pdf-chapters
 cargo build --release --locked
 
 # Or install into ~/.cargo/bin
@@ -44,28 +44,28 @@ cargo install --path . --locked
 ### 1. Inspect the PDF's outline hierarchy
 
 ```bash
-pdf-splitter inspect my_book.pdf
+pdf-chapters inspect my_book.pdf
 ```
 
 ### 2. Preview the planned split (`--dry-run`)
 
 ```bash
 # Top-level bookmarks (default: -d 1)
-pdf-splitter --dry-run my_book.pdf
+pdf-chapters --dry-run my_book.pdf
 
 # O'Reilly preset: split by Chapter (-d 2), prefer Chapter over Part on shared pages,
 # and skip Front Matter (Preface/TOC) & Back Matter (Index/Colophon)
-pdf-splitter --config configs/oreilly.toml --dry-run my_book.pdf
+pdf-chapters --config configs/oreilly.toml --dry-run my_book.pdf
 ```
 
 ### 3. Execute the split
 
 ```bash
 # Writes to ./my_book_split/ by default
-pdf-splitter my_book.pdf
+pdf-chapters my_book.pdf
 
 # Or write to a custom directory using the O'Reilly preset
-pdf-splitter --config configs/oreilly.toml -o ./chapters my_book.pdf
+pdf-chapters --config configs/oreilly.toml -o ./chapters my_book.pdf
 ```
 
 For detailed recipes and troubleshooting, see **[`docs/how-to-use.md`](docs/how-to-use.md)**.
@@ -76,10 +76,10 @@ For detailed recipes and troubleshooting, see **[`docs/how-to-use.md`](docs/how-
 
 ```text
 USAGE:
-    pdf-splitter [OPTIONS] <INPUT_FILE>
-    pdf-splitter split [OPTIONS] <INPUT_FILE>
-    pdf-splitter inspect [OPTIONS] <INPUT_FILE>
-    pdf-splitter completions <bash|zsh|fish|powershell>
+    pdf-chapters [OPTIONS] <INPUT_FILE>
+    pdf-chapters split [OPTIONS] <INPUT_FILE>
+    pdf-chapters inspect [OPTIONS] <INPUT_FILE>
+    pdf-chapters completions <bash|zsh|fish|powershell>
 ```
 
 ### Options (`split` / default)

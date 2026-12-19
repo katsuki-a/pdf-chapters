@@ -1,11 +1,11 @@
-//! Binary entry point for `pdf-splitter`.
+//! Binary entry point for `pdf-chapters`.
 
 #![forbid(unsafe_code)]
 
 use std::io::{self, BufWriter};
 use std::process;
 
-use pdf_splitter::cli::run_cli;
+use pdf_chapters::cli::run_cli;
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();

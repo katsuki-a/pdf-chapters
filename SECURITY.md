@@ -13,7 +13,7 @@ Security fixes are applied to the latest `1.x` release on the `main` branch.
 
 **Please do not report security vulnerabilities through public GitHub issues.**
 
-Instead, report vulnerabilities privately using **[GitHub Private Vulnerability Reporting](https://github.com/katsuki-a/pdf-splitter/security/advisories/new)**.
+Instead, report vulnerabilities privately using **[GitHub Private Vulnerability Reporting](https://github.com/katsuki-a/pdf-chapters/security/advisories/new)**.
 
 When reporting, please include:
 - Affected version or commit SHA
@@ -24,7 +24,7 @@ We aim to acknowledge reports within **72 hours** and provide a remediation time
 
 ## Built-in Security Design
 
-`pdf-splitter` processes untrusted PDF files defensively by design:
+`pdf-chapters` processes untrusted PDF files defensively by design:
 - **Memory Safety**: `#![forbid(unsafe_code)]` across the entire Rust crate with zero external runtime dependencies.
 - **Decompression Bomb Protection**: `FlateDecode` streams are hard-capped at `256 MiB` (`MAX_DECOMPRESSED_BYTES`).
 - **Cycle & Recursion Guards**: `/Pages`, `/Outlines`, `/Names` trees, `/Prev` xref chains, and nested PDF objects enforce explicit cycle detection and maximum nesting depth (`MAX_PARSE_NESTING = 128`).

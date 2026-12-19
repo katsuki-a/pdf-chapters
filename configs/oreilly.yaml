@@ -1,5 +1,5 @@
 # Preset configuration for O'Reilly-style technical books (YAML format)
-# Usage: pdf-splitter --config configs/oreilly.yaml book.pdf
+# Usage: pdf-chapters --config configs/oreilly.yaml book.pdf
 ---
 max_depth: 2
 same_page: deepest

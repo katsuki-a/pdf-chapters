@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Plan-Validate-Execute helper for pdf-splitter.
+# Plan-Validate-Execute helper for pdf-chapters.
 # Usage:
-#   .agents/skills/pdf-splitting/scripts/preview_and_split.sh --preview <input.pdf> [extra pdf-splitter flags...]
-#   .agents/skills/pdf-splitting/scripts/preview_and_split.sh --apply   <input.pdf> [extra pdf-splitter flags...]
+#   .agents/skills/pdf-splitting/scripts/preview_and_split.sh --preview <input.pdf> [extra pdf-chapters flags...]
+#   .agents/skills/pdf-splitting/scripts/preview_and_split.sh --apply   <input.pdf> [extra pdf-chapters flags...]
 
 set -euo pipefail
 
 usage() {
   cat >&2 <<'EOF'
 Usage:
-  preview_and_split.sh --preview <input.pdf> [pdf-splitter options...]
-  preview_and_split.sh --apply   <input.pdf> [pdf-splitter options...]
+  preview_and_split.sh --preview <input.pdf> [pdf-chapters options...]
+  preview_and_split.sh --apply   <input.pdf> [pdf-chapters options...]
 
 Examples:
   preview_and_split.sh --preview book.pdf -c configs/oreilly.toml
@@ -29,7 +29,7 @@ shift 2
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../../../.." && pwd)"
-BIN="${REPO_ROOT}/target/release/pdf-splitter"
+BIN="${REPO_ROOT}/target/release/pdf-chapters"
 
 if [[ ! -x "${BIN}" ]]; then
   echo "[pdf-splitting] Building release binary..." >&2

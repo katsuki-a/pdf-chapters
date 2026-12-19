@@ -1,4 +1,4 @@
-//! `pdf-splitter` library crate: pure safe Rust PDF outline splitter.
+//! `pdf-chapters` library crate: pure safe Rust PDF outline splitter.
 
 #![forbid(unsafe_code)]
 

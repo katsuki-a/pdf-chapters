@@ -1,4 +1,4 @@
-//! Structured error types and process exit-code contract for `pdf-splitter`.
+//! Structured error types and process exit-code contract for `pdf-chapters`.
 
 use std::fmt;
 use std::io;

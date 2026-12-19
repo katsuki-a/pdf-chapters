@@ -1,8 +1,8 @@
-# PDF Splitter CLI — Requirements & Formal Specification (Rust Rewrite)
+# PDF Chapters CLI — Requirements & Formal Specification (Rust Rewrite)
 
 ## 1. Purpose & Scope
 
-`pdf-splitter` is a standalone, cross-platform Rust command-line tool for splitting PDF documents along their outline (bookmark) hierarchy. While optimized for technical books (such as O'Reilly publications organized as `Front Matter -> Part -> Chapter -> Section -> Back Matter`), it works reliably on any standards-compliant PDF containing bookmarks.
+`pdf-chapters` is a standalone, cross-platform Rust command-line tool for splitting PDF documents along their outline (bookmark) hierarchy. While optimized for technical books (such as O'Reilly publications organized as `Front Matter -> Part -> Chapter -> Section -> Back Matter`), it works reliably on any standards-compliant PDF containing bookmarks.
 
 This document defines:
 1. Functional and UX requirements for a production-grade CLI.
@@ -25,7 +25,7 @@ Following modern CLI guidelines ([clig.dev](https://clig.dev)) and `docs/plan.md
    - Existing output files are protected when `--no-clobber` is enabled, and file writes use atomic temporary-file placement in the destination directory so interrupted runs never leave half-written PDFs.
    - Filename sanitization eliminates path traversal, control characters, OS-reserved names, and filesystem byte-length overflows.
 3. **Progressive Disclosure of Complexity**:
-   - Zero-config default works out of the box: `pdf-splitter book.pdf`.
+   - Zero-config default works out of the box: `pdf-chapters book.pdf`.
    - Power users and CI pipelines can compose `inspect`, `--max-depth`, `--same-page`, `--include`, `--exclude`, `--front-matter`, `--back-matter`, `--include-unindexed`, `--min-pages`, `--config`, and `--format json`.
 4. **Zero-Unsafe, Zero-External-Runtime-Dependency Portability**:
    - `#![forbid(unsafe_code)]` throughout the entire crate.
@@ -37,12 +37,12 @@ Following modern CLI guidelines ([clig.dev](https://clig.dev)) and `docs/plan.md
 
 ### 3.1. Commands & Backward-Compatible Invocation
 
-The binary (`pdf-splitter`) supports both direct invocation (100% compatible with the Python CLI) and explicit subcommands:
+The binary (`pdf-chapters`) supports both direct invocation (100% compatible with the Python CLI) and explicit subcommands:
 
-- `pdf-splitter [OPTIONS] <INPUT_FILE>` (alias for `pdf-splitter split [OPTIONS] <INPUT_FILE>`)
-- `pdf-splitter split [OPTIONS] <INPUT_FILE>` — Split a PDF by outline bookmarks.
-- `pdf-splitter inspect [OPTIONS] <INPUT_FILE>` — Display PDF metadata, page count, and the full hierarchical outline tree (depths, 1-based target pages, effective spans, and front/back-matter tags) in `text` or `json` format.
-- `pdf-splitter completions <bash|zsh|fish|powershell>` — Emit shell completion scripts to `stdout`.
+- `pdf-chapters [OPTIONS] <INPUT_FILE>` (alias for `pdf-chapters split [OPTIONS] <INPUT_FILE>`)
+- `pdf-chapters split [OPTIONS] <INPUT_FILE>` — Split a PDF by outline bookmarks.
+- `pdf-chapters inspect [OPTIONS] <INPUT_FILE>` — Display PDF metadata, page count, and the full hierarchical outline tree (depths, 1-based target pages, effective spans, and front/back-matter tags) in `text` or `json` format.
+- `pdf-chapters completions <bash|zsh|fish|powershell>` — Emit shell completion scripts to `stdout`.
 
 ### 3.2. Splitting & Outline Processing Requirements
 

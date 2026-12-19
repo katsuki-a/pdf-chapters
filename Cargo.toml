@@ -1,21 +1,21 @@
 [package]
-name = "pdf-splitter"
+name = "pdf-chapters"
 version = "1.0.0"
 edition = "2021"
 rust-version = "1.82"
 description = "Fast, formally verified CLI tool for splitting PDF files by outline (bookmarks)"
 license = "MIT"
-repository = "https://github.com/katsuki-a/pdf-splitter"
+repository = "https://github.com/katsuki-a/pdf-chapters"
 readme = "README.md"
 keywords = ["pdf", "cli", "bookmarks", "outline", "split"]
 categories = ["command-line-utilities"]
 
 [lib]
-name = "pdf_splitter"
+name = "pdf_chapters"
 path = "src/lib.rs"
 
 [[bin]]
-name = "pdf-splitter"
+name = "pdf-chapters"
 path = "src/main.rs"
 
 [lints.rust]

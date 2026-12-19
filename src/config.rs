@@ -184,6 +184,15 @@ fn expect_pos_usize(
     }
 }
 
+/// Accepted optional section names (`pdf-splitter`/`pdf_splitter` kept for
+/// backward compatibility with configs written before the rename).
+fn is_section_name(name: &str) -> bool {
+    matches!(
+        name,
+        "split" | "defaults" | "pdf-chapters" | "pdf_chapters" | "pdf-splitter" | "pdf_splitter"
+    )
+}
+
 fn parse_flat_toml(content: &str, source: &str) -> Result<BTreeMap<String, Scalar>, AppError> {
     let mut out = BTreeMap::new();
     for (line_idx, raw_line) in content.lines().enumerate() {
@@ -193,7 +202,7 @@ fn parse_flat_toml(content: &str, source: &str) -> Result<BTreeMap<String, Scala
         }
         if line.starts_with('[') && line.ends_with(']') {
             let sec = line[1..line.len() - 1].trim();
-            if !matches!(sec, "split" | "pdf-splitter" | "pdf_splitter" | "defaults") {
+            if !is_section_name(sec) {
                 return Err(AppError::Usage(format!(
                     "config '{source}' line {}: unknown TOML section '[{sec}]'",
                     line_idx + 1
@@ -231,10 +240,7 @@ fn parse_flat_yaml(content: &str, source: &str) -> Result<BTreeMap<String, Scala
         let val_str = v.trim();
         if val_str.is_empty() {
             // Optional top-level section header such as `split:`
-            if matches!(
-                key.as_str(),
-                "split" | "pdf-splitter" | "pdf_splitter" | "defaults"
-            ) {
+            if is_section_name(&key) {
                 continue;
             }
             return Err(AppError::Usage(format!(
