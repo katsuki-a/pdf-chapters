@@ -1,0 +1,22 @@
+# Preset configuration for O'Reilly-style technical books (Part -> Chapter -> Section)
+# Usage: pdf-splitter --config configs/oreilly.toml book.pdf
+
+[split]
+# Depth 2 splits at Chapters nested under Parts.
+max_depth = 2
+
+# When "Part I" and "Chapter 1" start on the exact same page, keep "Chapter 1".
+same_page = "deepest"
+
+# Skip Front Matter (Cover, Copyright, TOC, Preface, Foreword) and Back Matter (Index, Colophon).
+front_matter = "skip"
+back_matter = "skip"
+
+# Skip standalone 1-page Part divider sheets if desired (set to 1 to keep Part intros).
+min_pages = 1
+
+# Start numbering at 01_...
+start_index = 1
+
+# Preserve book /Author and set each split PDF's /Title to the chapter name.
+preserve_metadata = true
