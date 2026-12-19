@@ -1,0 +1,19 @@
+[package]
+name = "pdf-splitter"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.75"
+description = "Fast, formally verified CLI tool for splitting PDF files by outline (bookmarks)"
+license = "MIT"
+repository = "https://github.com/katsuki-a/pdf-splitter"
+readme = "README.md"
+keywords = ["pdf", "cli", "bookmarks", "outline", "split"]
+categories = ["command-line-utilities"]
+
+[lib]
+name = "pdf_splitter"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pdf-splitter"
+path = "src/main.rs"

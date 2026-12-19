@@ -69,3 +69,7 @@ uv.lock
 
 # Project-local PDF inputs and generated split output
 *.pdf
+
+# Rust build artifacts
+/target/
+
