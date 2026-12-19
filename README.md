@@ -1,133 +1,146 @@
-# PDF Splitter CLI
+# PDF Splitter CLI (`pdf-splitter`)
 
-A simple and efficient Python CLI tool for splitting PDF files based on their outline (bookmarks). 
+A fast, standalone, formally verified **Rust CLI** for splitting PDF files along their outline (bookmark) hierarchy.
 
-Originally optimized for O'Reilly-style technical books (handling structures like Parts -> Chapters), this tool can be used with any PDF that has a valid outline.
+Designed especially for **O'Reilly-style technical books** (`Front Matter -> Part -> Chapter -> Section -> Back Matter`) while working reliably on any unencrypted PDF with bookmarks — including PDF 1.5+ compressed `/ObjStm` object streams, `/XRef` streams with PNG/TIFF predictors, UTF-16BE/PDFDocEncoding titles, and named destinations.
 
-## Features
+---
 
-*   **Smart Splitting:** Automatically detects the PDF outline and splits the document into separate files for each section.
-*   **Filename Sanitization:** Generates safe filenames from chapter titles, removing illegal characters.
-*   **Flexible Output:** Allows specifying a custom output directory. Defaults to a folder named after the input file.
-*   **Cross-Platform:** Works on Windows, macOS, and Linux (Python based).
+## Highlights
 
-## Requirements
+- **Zero External Runtime Dependencies & `#![forbid(unsafe_code)]`**: Pure safe Rust PDF 1.0–1.7+ engine, RFC 1950/1951 DEFLATE decoder, and linear-time Thompson NFA regex engine compiled into a single native binary.
+- **Smart Hierarchical Splitting**:
+  - Control nesting depth (`-d, --max-depth <N>` or `--all-depths`).
+  - Choose same-page parent/child conflict policy (`--same-page shallowest` or `--same-page deepest` when `Part I` and `Chapter 1` start on the same page).
+  - Optionally capture unindexed cover pages before the first bookmark (`--include-unindexed`).
+- **Boundary-Preserving Filters**:
+  - Skip O'Reilly front matter (`--front-matter skip`) and back matter (`--back-matter skip`) or filter with `--include <REGEX>` / `--exclude <REGEX>` (`-i` for case-insensitive) **without** corrupting neighboring chapter end pages.
+- **Automation-Ready UX**:
+  - Inspect outline trees before splitting (`pdf-splitter inspect`), preview plans safely (`--dry-run`), emit machine-readable JSON (`--format json`), protect existing files (`--no-clobber`), load book presets (`-c configs/oreilly.toml`), and rely on documented exit codes (`0`, `2`, `3`, `4`, `5`).
+- **Formally Verified Core**:
+  - Backed by 243,000-state exhaustive bounded model checking, runtime postcondition contracts, property/fuzz tests, and Kani proof harnesses (see [`docs/verification.md`](docs/verification.md)).
 
-*   Python 3.9+
-*   `pypdf`
+---
 
 ## Installation
 
-### Recommended: `uv`
-
-1.  Clone this repository:
-    ```bash
-    git clone https://github.com/katsuki-a/pdf-splitter.git
-    cd pdf-splitter
-    ```
-
-2.  Create a virtual environment with `uv`:
-    ```bash
-    uv venv
-    ```
-
-3.  Install dependencies:
-    ```bash
-    uv pip install -r requirements.txt
-    ```
-
-4.  Run commands with `uv run`:
-    ```bash
-    uv run python -m src.cli --help
-    ```
-
-### Alternative: `venv` + `pip`
-
-If you don't use `uv`, you can still use the standard Python workflow:
+### Build from Source (Rust 1.82+)
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+git clone https://github.com/katsuki-a/pdf-splitter.git
+cd pdf-splitter
+
+# Build optimized release binary at ./target/release/pdf-splitter
+cargo build --release --locked
+
+# Or install into ~/.cargo/bin
+cargo install --path . --locked
 ```
 
-## Usage
+---
 
-To split a PDF file, run the tool as a module from the project root directory.
+## Quick Start
 
-### Basic Usage
+### 1. Inspect the PDF's outline hierarchy
 
 ```bash
-# Recommended
-uv run python -m src.cli <input_file_path> [-o <output_directory>] [-d <max_depth>] [--dry-run]
+pdf-splitter inspect my_book.pdf
 ```
 
-Alternatively, if you are not using `uv`:
+### 2. Preview the planned split (`--dry-run`)
 
 ```bash
-python -m src.cli <input_file_path> [-o <output_directory>] [-d <max_depth>] [--dry-run]
+# Top-level bookmarks (default: -d 1)
+pdf-splitter --dry-run my_book.pdf
+
+# O'Reilly preset: split by Chapter (-d 2), prefer Chapter over Part on shared pages,
+# and skip Front Matter (Preface/TOC) & Back Matter (Index/Colophon)
+pdf-splitter --config configs/oreilly.toml --dry-run my_book.pdf
 ```
 
-If you encounter module import errors, you can explicitly set the `PYTHONPATH`:
+### 3. Execute the split
 
 ```bash
-PYTHONPATH=. python src/cli.py <input_file_path> ...
+# Writes to ./my_book_split/ by default
+pdf-splitter my_book.pdf
+
+# Or write to a custom directory using the O'Reilly preset
+pdf-splitter --config configs/oreilly.toml -o ./chapters my_book.pdf
 ```
 
-### Arguments
+For detailed recipes and troubleshooting, see **[`docs/how-to-use.md`](docs/how-to-use.md)**.
 
-*   `input_file`: Path to the input PDF file (Required).
-*   `-o`, `--output`: Directory to save the split PDF files. If omitted, a directory named `<input_filename>_split` will be created in the same location as the input file.
-*   `-d`, `--max-depth`: Maximum depth of the outline to process. 
-    *   `1`: Top-level chapters only (default).
-    *   `2`: Chapters and sub-sections.
-*   `--dry-run`: Print the planned split without writing PDF files.
+---
 
-### Examples
+## CLI Reference
 
-**1. Split a file using default settings (top-level chapters only):**
-```bash
-uv run python -m src.cli my_book.pdf
+```text
+USAGE:
+    pdf-splitter [OPTIONS] <INPUT_FILE>
+    pdf-splitter split [OPTIONS] <INPUT_FILE>
+    pdf-splitter inspect [OPTIONS] <INPUT_FILE>
+    pdf-splitter completions <bash|zsh|fish|powershell>
 ```
 
-**2. Split a file including nested sections (up to depth 2):**
+### Options (`split` / default)
+
+| Option | Default | Description |
+| :--- | :---: | :--- |
+| `-o, --output <DIR>` | `<stem>_split` | Destination directory for split PDF files |
+| `-d, --max-depth <N>` | `1` | Maximum 1-based outline depth to split (`>= 1`) |
+| `--all-depths` | `false` | Split across all outline nesting levels |
+| `--same-page <POLICY>` | `shallowest` | Same-page conflict resolution: `shallowest` or `deepest` |
+| `--include-unindexed` | `false` | Save pages before the first bookmark as `Front Matter` |
+| `--front-matter <POLICY>` | `keep` | Recognized front-matter policy: `keep` or `skip` |
+| `--back-matter <POLICY>` | `keep` | Recognized back-matter policy: `keep` or `skip` |
+| `--include <REGEX>` | — | Keep only sections matching `<REGEX>` |
+| `--exclude <REGEX>` | — | Skip sections matching `<REGEX>` (overrides `--include`) |
+| `-i, --ignore-case` | `false` | Case-insensitive matching for `--include` / `--exclude` |
+| `--min-pages <N>` | `1` | Skip sections shorter than `<N>` pages |
+| `--start-index <N>` | `0` | Starting numeric filename prefix (`00_...` vs `01_...`) |
+| `--prefix-width <N>` | `auto` | Minimum zero-padded width for numeric prefix |
+| `--no-clobber` | `false` | Abort with exit code `4` if any target file already exists |
+| `--preserve-metadata` / `--no-metadata` | `preserve` | Copy `/Info` metadata and set section `/Title` |
+| `--dry-run` | `false` | Preview split plan without creating directories or files |
+| `--format <FORMAT>` | `text` | Output format: `text` or `json` |
+| `-c, --config <FILE>` | — | Load preset options from `.toml`, `.json`, or `.yaml` (`CLI > Config > Default`) |
+| `-q, --quiet` | `false` | Suppress non-error console output |
+| `-v, --verbose` | `false` | Emit diagnostic logs to `stderr` |
+| `--log-file <FILE>` | — | Append execution logs to `<FILE>` |
+
+### Exit Codes
+
+| Code | Meaning |
+| :---: | :--- |
+| `0` | Success (`split`, `--dry-run`, `inspect`, or `completions` completed) |
+| `2` | Invalid CLI usage, invalid regex, or malformed config file |
+| `3` | Input PDF missing, unreadable, encrypted, or corrupt |
+| `4` | Output directory/file I/O error or `--no-clobber` collision |
+| `5` | PDF has no outline or zero writable sections remain after filtering |
+
+---
+
+## Documentation
+
+- **[How to Use & Cookbook (`docs/how-to-use.md`)](docs/how-to-use.md)** — Step-by-step workflows, O'Reilly book recipes, JSON scripting, and troubleshooting.
+- **[CLI Requirements & Formal Spec (`docs/cli-requirements.md`)](docs/cli-requirements.md)** — Functional contract, architecture, and formal invariants `I1`–`I9`.
+- **[Defect Analysis & Formal Verification Report (`docs/verification.md`)](docs/verification.md)** — Legacy defect root causes (`D-01`–`D-08`) and bounded model-checking proofs.
+
+---
+
+## Development & Verification
+
 ```bash
-uv run python -m src.cli my_book.pdf --max-depth 2
-```
+# Check formatting
+cargo fmt --all -- --check
 
-**3. Split a file and save to a specific directory:**
-```bash
-uv run python -m src.cli my_book.pdf --output ./chapters/
-```
+# Run Clippy with warnings denied
+cargo clippy --all-targets -- -D warnings
 
-**4. Preview the split without writing files:**
-```bash
-uv run python -m src.cli my_book.pdf --dry-run
-```
-
-## Development
-
-Install development dependencies:
-
-```bash
-uv venv
-uv pip install -r requirements-dev.txt
-```
-
-Run the checks locally:
-
-```bash
-uv run ruff check .
-uv run ruff format --check .
-uv run python -m pytest
-```
-
-Apply formatting:
-
-```bash
-uv run ruff format .
+# Run unit, integration, and 243,000-state formal verification tests
+cargo test --all-targets
 ```
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+MIT License — see [LICENSE](LICENSE) for details.
