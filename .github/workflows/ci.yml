@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [ "main" ]
 
+permissions:
+  contents: read
+
 env:
   CARGO_TERM_COLOR: always
 
@@ -15,6 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Install Rust stable toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -32,3 +37,15 @@ jobs:
 
       - name: Verify release binary build
         run: cargo build --release --locked
+
+  dependency-review:
+    name: Dependency Security Review
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Review dependency changes for known vulnerabilities
+        uses: actions/dependency-review-action@v4
