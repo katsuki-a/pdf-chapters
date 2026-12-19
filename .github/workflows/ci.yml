@@ -48,4 +48,4 @@ jobs:
           persist-credentials: false
 
       - name: Review dependency changes for known vulnerabilities
-        uses: actions/dependency-review-action@v4
+        uses: actions/dependency-review-action@v5
